@@ -1,0 +1,61 @@
+# Task 1 - School Data Scraper Configuration
+
+# Google Places API key (required for Places-based discovery)
+# Get yours at: https://console.cloud.google.com/apis/credentials
+google_places_api_key: "YOUR_GOOGLE_PLACES_API_KEY"
+
+# SerpAPI key (alternative/fallback for Google search scraping)
+# Get yours at: https://serpapi.com/
+serp_api_key: "YOUR_SERPAPI_KEY"
+
+# Input file path (CSV or Excel with location list)
+input_file: "data/locations.csv"
+
+# Output directory
+output_dir: "output"
+
+# Logs directory
+logs_dir: "logs"
+
+# School categories to search for
+school_categories:
+  - "Private Schools"
+  - "Public Schools"
+  - "Charter Schools"
+  - "Elementary Schools"
+  - "Middle Schools"
+  - "High Schools"
+  - "K-12 Schools"
+  - "Boarding Schools"
+  - "Montessori Schools"
+  - "Special Education Schools"
+
+# HTTP request settings
+request:
+  timeout: 30           # seconds
+  max_retries: 3
+  retry_delay: 2        # seconds between retries
+  rate_limit_delay: 1   # seconds between API calls to avoid rate limiting
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+
+# Output Excel file name
+output_filename: "school_data_output.xlsx"
+missing_report_filename: "missing_data_report.xlsx"
+
+# Template column names (DO NOT CHANGE - must match template exactly)
+template_columns:
+  - "School"
+  - "city"
+  - "category"
+  - "website"
+  - "description"
+  - "verification_status"
+  - "address"
+  - "phone"
+
+# Missing report columns
+missing_report_columns:
+  - "Location Name"
+  - "School Name"
+  - "Missing Field(s)"
+  - "Reason"
